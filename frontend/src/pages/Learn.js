@@ -177,7 +177,16 @@ const Learn = () => {
         </div>
 
         {/* Actions */}
-        <div className="flex justify-between items-center mt-8 max-w-md mx-auto">
+        <div className="flex flex-col gap-4 mt-8 max-w-md mx-auto">
+          <Button
+            size="lg"
+            onClick={handleNext}
+            className="w-full bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white shadow-lg"
+          >
+            {currentIndex < words.length - 1 ? 'Sonraki' : 'Bitir'}
+            <ChevronRight className="w-5 h-5 ml-2" />
+          </Button>
+          
           <Button
             variant="outline"
             size="lg"
@@ -189,18 +198,10 @@ const Learn = () => {
                 description: isStarred ? 'Kelime favorilerden çıkarıldı' : 'Kelime favorilere eklendi',
               });
             }}
-            className="border-2"
+            className="w-full border-2"
           >
-            <Star className={`w-5 h-5 ${isStarred ? 'fill-yellow-400 text-yellow-400' : ''}`} />
-          </Button>
-
-          <Button
-            size="lg"
-            onClick={handleNext}
-            className="bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white shadow-lg px-8"
-          >
-            {currentIndex < words.length - 1 ? 'Sonraki' : 'Bitir'}
-            <ChevronRight className="w-5 h-5 ml-2" />
+            <Star className={`w-5 h-5 mr-2 ${isStarred ? 'fill-yellow-400 text-yellow-400' : ''}`} />
+            {isStarred ? 'Favorilerden Çıkar' : 'Favorilere Ekle'}
           </Button>
         </div>
       </div>
