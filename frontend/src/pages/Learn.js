@@ -31,12 +31,13 @@ const Learn = () => {
   const isStarred = currentWord && starredWords.includes(currentWord.id);
 
   const handleNext = () => {
+    // Mark current word as learned
+    markWordAsLearned(currentWord.id);
+    
     if (currentIndex < words.length - 1) {
       setCurrentIndex(currentIndex + 1);
       setFlipped(false);
     } else {
-      // Mark all words as learned
-      words.forEach(word => markWordAsLearned(word.id));
       setCompletedSet(true);
     }
   };
