@@ -42,85 +42,94 @@ const Settings = () => {
           <h1 className="text-4xl font-bold bg-gradient-to-r from-slate-600 to-gray-700 bg-clip-text text-transparent mb-4">
             Ayarlar
           </h1>
-          <p className="text-gray-600">Uygulamayı özelleştirin</p>
+          <p className="text-gray-600">Uygulama bilgileri ve yönetim</p>
         </div>
 
-        {/* Theme Settings */}
+        {/* Statistics */}
         <Card className="mb-6 border-none shadow-lg">
           <CardHeader>
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center shadow-md">
-                <Palette className="w-6 h-6 text-white" />
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center shadow-md">
+                <BarChart3 className="w-6 h-6 text-white" />
               </div>
               <div>
-                <CardTitle className="text-xl">Renk Paleti</CardTitle>
-                <CardDescription>Uygulama temasını seçin</CardDescription>
+                <CardTitle className="text-xl">İstatistikler</CardTitle>
+                <CardDescription>Öğrenme ilerlemeniz</CardDescription>
               </div>
             </div>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {themes.map((theme) => (
-                <Button
-                  key={theme.id}
-                  variant="outline"
-                  className={`h-20 border-2 transition-all duration-200 ${
-                    currentTheme === theme.id
-                      ? 'border-teal-500 bg-teal-50'
-                      : 'hover:border-teal-300 hover:bg-teal-50/50'
-                  }`}
-                  onClick={() => handleThemeChange(theme.id)}
-                >
-                  <div className="flex items-center gap-3 w-full">
-                    <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${theme.colors} shadow-md`} />
-                    <span className="font-medium">{theme.name}</span>
-                    {currentTheme === theme.id && (
-                      <span className="ml-auto text-teal-600">✓</span>
-                    )}
-                  </div>
-                </Button>
-              ))}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="bg-gradient-to-br from-teal-50 to-cyan-50 p-4 rounded-xl">
+                <p className="text-sm text-gray-600 mb-1">Öğrenilen Kelimeler</p>
+                <p className="text-3xl font-bold text-teal-600">{learnedWords.length}</p>
+                <p className="text-xs text-gray-500 mt-1">{allWords.length} kelimeden</p>
+              </div>
+              <div className="bg-gradient-to-br from-emerald-50 to-teal-50 p-4 rounded-xl">
+                <p className="text-sm text-gray-600 mb-1">Yıldızlı Kartlar</p>
+                <p className="text-3xl font-bold text-emerald-600">{starredWords.length}</p>
+                <p className="text-xs text-gray-500 mt-1">Favori kelimeler</p>
+              </div>
+              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-4 rounded-xl">
+                <p className="text-sm text-gray-600 mb-1">Tamamlanma</p>
+                <p className="text-3xl font-bold text-blue-600">
+                  {Math.round((learnedWords.length / allWords.length) * 100)}%
+                </p>
+                <p className="text-xs text-gray-500 mt-1">İlerleme oranı</p>
+              </div>
             </div>
           </CardContent>
         </Card>
 
-        {/* Language Settings */}
-        <Card className="border-none shadow-lg">
+        {/* App Info */}
+        <Card className="mb-6 border-none shadow-lg">
           <CardHeader>
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-md">
-                <Globe className="w-6 h-6 text-white" />
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center shadow-md">
+                <Info className="w-6 h-6 text-white" />
               </div>
               <div>
-                <CardTitle className="text-xl">Uygulama Dili</CardTitle>
-                <CardDescription>Arayüz dilini seçin (yakında)</CardDescription>
+                <CardTitle className="text-xl">Uygulama Hakkında</CardTitle>
+                <CardDescription>Bilgiler ve özellikler</CardDescription>
               </div>
             </div>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-1 gap-3">
-              {languages.map((lang) => (
-                <Button
-                  key={lang.id}
-                  variant="outline"
-                  className={`h-16 border-2 transition-all duration-200 ${
-                    language === lang.id
-                      ? 'border-teal-500 bg-teal-50'
-                      : 'hover:border-teal-300 hover:bg-teal-50/50'
-                  }`}
-                  onClick={() => handleLanguageChange(lang.id)}
-                  disabled={lang.id !== 'tr'}
-                >
-                  <div className="flex items-center gap-3 w-full">
-                    <span className="text-3xl">{lang.flag}</span>
-                    <span className="font-medium text-lg">{lang.name}</span>
-                    {language === lang.id && (
-                      <span className="ml-auto text-teal-600">✓</span>
-                    )}
-                  </div>
-                </Button>
-              ))}
+            <div className="space-y-3 text-sm text-gray-600">
+              <p>📚 <strong>Toplam Kelime:</strong> {allWords.length} Arapça-Türkçe kelime</p>
+              <p>🎯 <strong>Öğrenme Sistemi:</strong> 5 kartlık setlerle öğrenme</p>
+              <p>✅ <strong>Bağlama Testi:</strong> Her 5 kelime sonrası pekiştirme</p>
+              <p>🧪 <strong>Test Modları:</strong> 2 farklı test türü</p>
+              <p>💾 <strong>Veri Saklama:</strong> Tarayıcı üzerinde (LocalStorage)</p>
             </div>
+          </CardContent>
+        </Card>
+
+        {/* Data Management */}
+        <Card className="border-none shadow-lg">
+          <CardHeader>
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500 to-orange-600 flex items-center justify-center shadow-md">
+                <Trash2 className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <CardTitle className="text-xl">Veri Yönetimi</CardTitle>
+                <CardDescription>İlerlemenizi sıfırlayın</CardDescription>
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <Button
+              variant="outline"
+              className="w-full border-2 border-red-200 hover:bg-red-50 hover:border-red-300 text-red-600"
+              onClick={handleClearProgress}
+            >
+              <Trash2 className="w-5 h-5 mr-2" />
+              Tüm İlerlemeyi Sıfırla
+            </Button>
+            <p className="text-xs text-gray-500 mt-3">
+              ⚠️ Bu işlem öğrenilen kelimeleri, yıldızlı kartları ve tüm ilerlemeyi silecektir.
+            </p>
           </CardContent>
         </Card>
       </div>
