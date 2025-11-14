@@ -87,11 +87,7 @@ export const AppProvider = ({ children }) => {
   const value = {
     learnedWords,
     starredWords,
-    currentTheme,
-    language,
     currentCardIndex,
-    setCurrentTheme,
-    setLanguage,
     markWordAsLearned,
     toggleStarWord,
     getNextWords,
