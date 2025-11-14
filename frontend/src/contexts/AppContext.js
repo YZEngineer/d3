@@ -14,22 +14,16 @@ export const useAppContext = () => {
 export const AppProvider = ({ children }) => {
   const [learnedWords, setLearnedWords] = useState([]);
   const [starredWords, setStarredWords] = useState([]);
-  const [currentTheme, setCurrentTheme] = useState('modern');
-  const [language, setLanguage] = useState('tr');
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
 
   // Load from localStorage
   useEffect(() => {
     const savedLearned = localStorage.getItem('learnedWords');
     const savedStarred = localStorage.getItem('starredWords');
-    const savedTheme = localStorage.getItem('theme');
-    const savedLanguage = localStorage.getItem('language');
     const savedIndex = localStorage.getItem('currentCardIndex');
 
     if (savedLearned) setLearnedWords(JSON.parse(savedLearned));
     if (savedStarred) setStarredWords(JSON.parse(savedStarred));
-    if (savedTheme) setCurrentTheme(savedTheme);
-    if (savedLanguage) setLanguage(savedLanguage);
     if (savedIndex) setCurrentCardIndex(parseInt(savedIndex));
   }, []);
 
@@ -41,14 +35,6 @@ export const AppProvider = ({ children }) => {
   useEffect(() => {
     localStorage.setItem('starredWords', JSON.stringify(starredWords));
   }, [starredWords]);
-
-  useEffect(() => {
-    localStorage.setItem('theme', currentTheme);
-  }, [currentTheme]);
-
-  useEffect(() => {
-    localStorage.setItem('language', language);
-  }, [language]);
 
   useEffect(() => {
     localStorage.setItem('currentCardIndex', currentCardIndex.toString());
