@@ -3,40 +3,24 @@ import { useNavigate } from 'react-router-dom';
 import { useAppContext } from '../contexts/AppContext';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
-import { ArrowLeft, Palette, Globe } from 'lucide-react';
+import { ArrowLeft, BarChart3, Trash2, Info } from 'lucide-react';
 import { toast } from '../hooks/use-toast';
 
 const Settings = () => {
   const navigate = useNavigate();
-  const { currentTheme, setCurrentTheme, language, setLanguage } = useAppContext();
+  const { learnedWords, starredWords, allWords } = useAppContext();
 
-  const themes = [
-    { id: 'modern', name: 'Modern (Mavi-Yeşil)', colors: 'from-teal-500 to-cyan-600' },
-    { id: 'dark', name: 'Karanlık', colors: 'from-slate-700 to-gray-900' },
-    { id: 'warm', name: 'Sıcak Tonlar', colors: 'from-orange-400 to-red-500' },
-    { id: 'elegant', name: 'Şık', colors: 'from-purple-500 to-indigo-600' },
-  ];
-
-  const languages = [
-    { id: 'tr', name: 'Türkçe', flag: '🇹🇷' },
-    { id: 'en', name: 'English', flag: '🇬🇧' },
-    { id: 'ar', name: 'العربية', flag: '🇸🇦' },
-  ];
-
-  const handleThemeChange = (themeId) => {
-    setCurrentTheme(themeId);
-    toast({
-      title: 'Tema değiştirildi',
-      description: `${themes.find(t => t.id === themeId).name} teması seçildi`,
-    });
-  };
-
-  const handleLanguageChange = (langId) => {
-    setLanguage(langId);
-    toast({
-      title: 'Dil değiştirildi',
-      description: `${languages.find(l => l.id === langId).name} dili seçildi`,
-    });
+  const handleClearProgress = () => {
+    if (window.confirm('Tüm ilerleme kaydedilecek. Emin misiniz?')) {
+      localStorage.clear();
+      toast({
+        title: 'İlerleme Sıfırlandı',
+        description: 'Tüm veriler temizlendi. Sayfa yeniden yükleniyor...',
+      });
+      setTimeout(() => {
+        window.location.reload();
+      }, 1500);
+    }
   };
 
   return (
